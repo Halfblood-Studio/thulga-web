@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Thulga tasarım dili: logodaki iki renk (mürekkep #2B2E33, fildişi #F2EFE8) üzerine kurulu,
+   tek vurgu rengi pirinç. Başlıklar serif, gövde sade sans. */
+@theme {
+  --color-ink: #1c1e22;
+  --color-ink-soft: #2b2e33;
+  --color-paper: #faf8f4;
+  --color-ivory: #f2efe8;
+  --color-sand: #e9e4d9;
+  --color-line: #dfd9cc;
+  --color-muted: #6a6862;
+  --color-brass: #a67c3d;
+  --color-brass-deep: #7f5a22;
+  --color-ok: #2f6b4a;
+  --color-warn: #96601a;
+  --color-danger: #a23b2e;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgb(28 30 34 / 0.04), 0 8px 24px -12px rgb(28 30 34 / 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    @apply font-medium tracking-[-0.02em] text-balance;
+  }
+
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-brass-deep;
+  }
+
+  .btn {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ink text-ivory hover:bg-ink-soft;
+  }
+  .btn-secondary {
+    @apply border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink/[0.03];
+  }
+  .btn-light {
+    @apply bg-ivory text-ink hover:bg-white;
+  }
+  .btn-danger {
+    @apply border border-danger/30 text-danger hover:bg-danger/5;
+  }
+  .btn-sm {
+    @apply h-9 px-4 text-sm;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .field {
+    @apply block h-12 w-full rounded-xl border border-line bg-white px-4 text-[0.95rem] text-ink placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none;
+  }
+  textarea.field {
+    @apply h-auto py-3;
+  }
+  .field-sm {
+    @apply h-9 rounded-lg px-3 text-sm;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  .link {
+    @apply font-semibold text-ink underline decoration-brass/60 decoration-2 underline-offset-4 hover:decoration-brass;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+/* Bekleme iskeletleri gecikmeli belirir: hızlı yüklenen sayfada hiç görünmez, titreme olmaz. */
+@keyframes fade-in-late {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in-late {
+  animation: fade-in-late 0.2s ease-out 0.25s both;
 }
