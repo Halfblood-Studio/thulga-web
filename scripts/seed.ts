@@ -5,7 +5,8 @@
 import { readFileSync, existsSync } from "node:fs";
 import { eq, sql } from "drizzle-orm";
 
-process.loadEnvFile(".env.local");
+// ENV_FILE ile başka bir ortam dosyası seçilebilir (ör. canlı veritabanı için .env.canli).
+process.loadEnvFile(process.env.ENV_FILE ?? ".env.local");
 
 type Scraped = {
   sourceUrl: string;
